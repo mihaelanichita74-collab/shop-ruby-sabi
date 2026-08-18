@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Coșul meu | Shop Ruby&Sabi</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fff7fa;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #8e1850, #c52b78);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .pagina {
+            max-width: 1000px;
+            margin: auto;
+            padding: 40px 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #9b174c;
+            margin-bottom: 35px;
+        }
+
+        .cos {
+            background: white;
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: 0 4px 18px #0002;
+        }
+
+        .produs {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 20px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .produs-info {
+            flex: 1;
+        }
+
+        .produs h2 {
+            margin: 0 0 10px;
+            color: #9b174c;
+            font-size: 20px;
+        }
+
+        .pret {
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .cantitate {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cantitate button {
+            width: 35px;
+            height: 35px;
+            border: none;
+            border-radius: 50%;
+            background: #9b174c;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .cantitate span {
+            min-width: 30px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .sterge {
+            border: none;
+            background: #eee;
+            color: #9b174c;
+            padding: 10px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .rezumat {
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 2px solid #eee;
+        }
+
+        .rand {
+            display: flex;
+            justify-content: space-between;
+            margin: 12px 0;
+            font-size: 17px;
+        }
+
+        .livrare-info {
+            color: #9b174c;
+            font-weight: bold;
+        }
+
+        .total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #9b174c;
+            font-size: 25px;
+            font-weight: bold;
+            color: #9b174c;
+        }
+
+        .finalizare {
+            display: block;
+            width: 100%;
+            margin-top: 25px;
+            padding: 17px;
+            border: none;
+            border-radius: 30px;
+            background: #9b174c;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .finalizare:hover {
+            background: #741039;
+        }
+
+        .gol {
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .gol h2 {
+            color: #9b174c;
+        }
+
+        .continua {
+            display: inline-block;
+            margin-top: 20px;
+            background: #9b174c;
+            color: white;
+            padding: 14px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+        }
+
+        @media(max-width: 650px) {
+
+            .produs {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .cantitate {
+                justify-content: center;
+            }
+
+            .sterge {
+                width: 100%;
+            }
+
+            .total {
+                font-size: 21px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <div class="logo">
+        💎 Shop Ruby&Sabi
+    </div>
+
+    <nav>
+
+        <a href="index.html">
+            🏠 Acasă
+        </a>
+
+        <a href="produse.html">
+            🛍️ Produse
+        </a>
+
+        <a href="livrare-retur.html">
+            🚚 Livrare și retur
+        </a>
+
+        <a href="termeni-conditii.html">
+            📋 Termeni și condiții
+        </a>
+
+        <a href="politica-confidentialitate.html">
+            🔒 Confidențialitate
+        </a>
+
+        <a href="cos.html">
+            🛒 Coș
+        </a>
+
+    </nav>
+
+</header>
+
+
+
+<main class="pagina">
+
+    <h1>
+        🛒 Coșul meu
+    </h1>
+
+
+    <div
+        id="cos"
+        class="cos">
+
+    </div>
+
+</main>
+
+
+
+<script>
+
+
+function citesteCos() {
+
+    const cosSalvat =
+        localStorage.getItem("cosRubySabi");
+
+    if (!cosSalvat) {
+        return [];
+    }
+
+    try {
+
+        return JSON.parse(cosSalvat);
+
+    }
+
+    catch {
+
+        return [];
+
+    }
+
+}
+
+
+
+function salveazaCos(cos) {
+
+    localStorage.setItem(
+        "cosRubySabi",
+        JSON.stringify(cos)
+    );
+
+}
+
+
+
+function afiseazaCos() {
+
+    const cos = citesteCos();
+
+    const container =
+        document.getElementById("cos");
+
+
+    if (cos.length === 0) {
+
+        container.innerHTML = `
+
+            <div class="gol">
+
+                <h2>
+                    🛒 Coșul tău este gol
+                </h2>
+
+                <p>
+                    Nu ai adăugat încă niciun produs.
+                </p>
+
+                <a
+                    href="produse.html"
+                    class="continua">
+
+                    🛍️ Vezi produsele
+
+                </a>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    let subtotal = 0;
+
+    let html = "";
+
+
+    cos.forEach((produs, index) => {
+
+        const pret =
+            Number(produs.pret) || 0;
+
+        const cantitate =
+            Number(produs.cantitate) || 1;
+
+        const valoare =
+            pret * cantitate;
+
+        subtotal += valoare;
+
+
+        html += `
+
+            <div class="produs">
+
+                <div class="produs-info">
+
+                    <h2>
+                        ${produs.nume}
+                    </h2>
+
+                    <div class="pret">
+
+                        ${pret.toFixed(2)} Lei / buc.
+
+                    </div>
+
+                </div>
+
+
+                <div class="cantitate">
+
+                    <button
+                        onclick="scade(${index})">
+
+                        −
+
+                    </button>
+
+                    <span>
+                        ${cantitate}
+                    </span>
+
+                    <button
+                        onclick="creste(${index})">
+
+                        +
+
+                    </button>
+
+                </div>
+
+
+                <strong>
+
+                    ${valoare.toFixed(2)} Lei
+
+                </strong>
+
+
+                <button
+                    class="sterge"
+                    onclick="sterge(${index})">
+
+                    🗑️ Șterge
+
+                </button>
+
+            </div>
+
+        `;
+
+    });
+
+
+    /*
+       LIVRARE SAMEDAY
+       COST FIX: 25 LEI
+    */
+
+    const livrare = 25;
+
+
+    const total =
+        subtotal + livrare;
+
+
+    html += `
+
+        <div class="rezumat">
+
+            <div class="rand">
+
+                <span>
+                    Subtotal:
+                </span>
+
+                <strong>
+                    ${subtotal.toFixed(2)} Lei
+                </strong>
+
+            </div>
+
+
+            <div class="rand">
+
+                <span>
+                    🚚 Livrare Sameday:
+                </span>
+
+                <strong class="livrare-info">
+
+                    25.00 Lei
+
+                </strong>
+
+            </div>
+
+
+            <div class="total">
+
+                <span>
+                    TOTAL:
+                </span>
+
+                <span>
+                    ${total.toFixed(2)} Lei
+                </span>
+
+            </div>
+
+
+            <a
+                href="comanda.html"
+                class="finalizare">
+
+                ✅ FINALIZEAZĂ COMANDA
+
+            </a>
+
+        </div>
+
+    `;
+
+
+    container.innerHTML = html;
+
+}
+
+
+
+function creste(index) {
+
+    const cos = citesteCos();
+
+    cos[index].cantitate =
+        (Number(cos[index].cantitate) || 1) + 1;
+
+    salveazaCos(cos);
+
+    afiseazaCos();
+
+}
+
+
+
+function scade(index) {
+
+    const cos = citesteCos();
+
+    const cantitate =
+        Number(cos[index].cantitate) || 1;
+
+
+    if (cantitate <= 1) {
+
+        cos.splice(index, 1);
+
+    }
+
+    else {
+
+        cos[index].cantitate =
+            cantitate - 1;
+
+    }
+
+
+    salveazaCos(cos);
+
+    afiseazaCos();
+
+}
+
+
+
+function sterge(index) {
+
+    const cos = citesteCos();
+
+    cos.splice(index, 1);
+
+    salveazaCos(cos);
+
+    afiseazaCos();
+
+}
+
+
+
+afiseazaCos();
+
+</script>
+
+
+</body>
+
+</html>

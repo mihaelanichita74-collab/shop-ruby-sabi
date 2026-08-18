@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Admin | Shop Ruby&Sabi</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #fff5f8;
+    color: #333;
+}
+
+/* =========================
+   ECRAN PAROLĂ
+========================= */
+
+#login {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #fff5f8, #ffe4ef);
+}
+
+.login-box {
+    width: 100%;
+    max-width: 420px;
+    background: white;
+    padding: 35px 25px;
+    border-radius: 20px;
+    box-shadow: 0 5px 25px #0002;
+    text-align: center;
+}
+
+.login-box h1 {
+    color: #9b174c;
+    margin-top: 0;
+}
+
+.login-box p {
+    color: #666;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 17px;
+    margin: 15px 0;
+}
+
+.login-box button {
+    width: 100%;
+    border: none;
+    border-radius: 30px;
+    padding: 14px;
+    background: #9b174c;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.login-box button:hover {
+    background: #741039;
+}
+
+.eroare {
+    display: none;
+    color: #c62828;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+
+/* =========================
+   ADMIN
+========================= */
+
+#admin {
+    display: none;
+}
+
+header {
+    background: #9b174c;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+}
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 25px 20px;
+}
+
+.butoane {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+button {
+    border: none;
+    border-radius: 25px;
+    padding: 12px 18px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.refresh {
+    background: #9b174c;
+    color: white;
+}
+
+.gri {
+    background: #ddd;
+    color: #9b174c;
+}
+
+.logout {
+    background: #333;
+    color: white;
+}
+
+.statistici {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.statistica {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 3px 12px #0002;
+}
+
+.statistica h2 {
+    color: #9b174c;
+    margin: 0;
+    font-size: 28px;
+}
+
+.comanda {
+    background: white;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 18px;
+    box-shadow: 0 3px 15px #0002;
+}
+
+.antet {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 15px;
+}
+
+.numar {
+    color: #9b174c;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.client {
+    background: #fff5f8;
+    padding: 15px;
+    border-radius: 12px;
+    margin: 20px 0;
+}
+
+.client h3 {
+    color: #9b174c;
+    margin-top: 0;
+}
+
+.produs {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.rand {
+    display: flex;
+    justify-content: space-between;
+    margin: 10px 0;
+}
+
+.total {
+    display: flex;
+    justify-content: space-between;
+    border-top: 2px solid #9b174c;
+    padding-top: 15px;
+    margin-top: 15px;
+    color: #9b174c;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.status {
+    margin-top: 20px;
+    padding: 15px;
+    background: #fff5f8;
+    border-radius: 12px;
+}
+
+.status select {
+    padding: 10px;
+    margin-left: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.sterge {
+    margin-top: 15px;
+    background: #ddd;
+    color: #9b174c;
+}
+
+.gol {
+    background: white;
+    padding: 50px;
+    border-radius: 18px;
+    text-align: center;
+}
+
+@media(max-width: 650px) {
+
+    .produs {
+        flex-direction: column;
+    }
+
+    .total {
+        font-size: 20px;
+    }
+
+    .status select {
+        margin-left: 0;
+        margin-top: 10px;
+        width: 100%;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     LOGIN
+========================= -->
+
+<div id="login">
+
+    <div class="login-box">
+
+        <h1>
+            💎 Shop Ruby&Sabi
+        </h1>
+
+        <h2>
+            🔐 Administrare
+        </h2>
+
+        <p>
+            Introdu parola pentru accesarea panoului de administrare.
+        </p>
+
+        <input
+            id="parola"
+            type="password"
+            placeholder="Parola"
+            autocomplete="current-password"
+        >
+
+        <button onclick="verificaParola()">
+            🔓 Intră în Admin
+        </button>
+
+        <div
+            id="eroare"
+            class="eroare">
+
+            ❌ Parolă incorectă.
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     ADMIN
+========================= -->
+
+<div id="admin">
+
+<header>
+
+    <h1>
+        💎 Shop Ruby&Sabi
+    </h1>
+
+    <p>
+        📦 Administrare comenzi
+    </p>
+
+</header>
+
+
+<main>
+
+
+<div class="butoane">
+
+    <button
+        class="refresh"
+        id="refresh">
+
+        🔄 Reîmprospătează
+
+    </button>
+
+
+    <button
+        class="gri"
+        id="stergeToate">
+
+        🗑️ Șterge toate
+
+    </button>
+
+
+    <button
+        class="logout"
+        onclick="delogare()">
+
+        🔒 Ieșire
+
+    </button>
+
+</div>
+
+
+<div class="statistici">
+
+    <div class="statistica">
+
+        <h2 id="totalComenzi">
+            0
+        </h2>
+
+        <p>
+            📦 Toate comenzile
+        </p>
+
+    </div>
+
+
+    <div class="statistica">
+
+        <h2 id="comenziNoi">
+            0
+        </h2>
+
+        <p>
+            🆕 Noi
+        </p>
+
+    </div>
+
+
+    <div class="statistica">
+
+        <h2 id="comenziLivrate">
+            0
+        </h2>
+
+        <p>
+            ✅ Livrate
+        </p>
+
+    </div>
+
+
+    <div class="statistica">
+
+        <h2 id="vanzari">
+            0 Lei
+        </h2>
+
+        <p>
+            💰 Vânzări
+        </p>
+
+    </div>
+
+</div>
+
+
+<div id="listaComenzi"></div>
+
+
+</main>
+
+</div>
+
+
+<script>
+
+
+/* =========================
+   PAROLA ADMIN
+========================= */
+
+const PAROLA_ADMIN = "Rubysabi2026";
+
+
+function verificaParola() {
+
+    const parola =
+        document.getElementById(
+            "parola"
+        ).value;
+
+
+    const eroare =
+        document.getElementById(
+            "eroare"
+        );
+
+
+    if (parola === PAROLA_ADMIN) {
+
+        sessionStorage.setItem(
+            "adminRubySabi",
+            "autorizat"
+        );
+
+
+        document.getElementById(
+            "login"
+        ).style.display = "none";
+
+
+        document.getElementById(
+            "admin"
+        ).style.display = "block";
+
+
+        afiseazaComenzi();
+
+
+    } else {
+
+        eroare.style.display =
+            "block";
+
+    }
+
+}
+
+
+document
+    .getElementById("parola")
+    .addEventListener(
+        "keydown",
+        function(event) {
+
+            if (event.key === "Enter") {
+
+                verificaParola();
+
+            }
+
+        }
+    );
+
+
+/* =========================
+   VERIFICARE SESIUNE
+========================= */
+
+function verificaSesiunea() {
+
+    const autorizat =
+        sessionStorage.getItem(
+            "adminRubySabi"
+        );
+
+
+    if (autorizat === "autorizat") {
+
+        document.getElementById(
+            "login"
+        ).style.display = "none";
+
+
+        document.getElementById(
+            "admin"
+        ).style.display = "block";
+
+
+        afiseazaComenzi();
+
+    }
+
+}
+
+
+/* =========================
+   DELOGARE
+========================= */
+
+function delogare() {
+
+    sessionStorage.removeItem(
+        "adminRubySabi"
+    );
+
+
+    location.reload();
+
+}
+
+
+/* =========================
+   CITIRE COMENZI
+========================= */
+
+function citesteComenzi() {
+
+    try {
+
+        return JSON.parse(
+            localStorage.getItem(
+                "comenziRubySabi"
+            ) || "[]"
+        );
+
+    }
+
+    catch (e) {
+
+        return [];
+
+    }
+
+}
+
+
+/* =========================
+   SALVARE COMENZI
+========================= */
+
+function salveazaComenzi(comenzi) {
+
+    localStorage.setItem(
+        "comenziRubySabi",
+        JSON.stringify(comenzi)
+    );
+
+}
+
+
+/* =========================
+   AFIȘARE COMENZI
+========================= */
+
+function afiseazaComenzi() {
+
+    const comenzi =
+        citesteComenzi();
+
+
+    const lista =
+        document.getElementById(
+            "listaComenzi"
+        );
+
+
+    let noi = 0;
+    let livrate = 0;
+    let vanzari = 0;
+
+
+    comenzi.forEach(
+        function(comanda) {
+
+            const status =
+                comanda.status ||
+                "Nouă";
+
+
+            if (
+                status === "Nouă"
+            ) {
+
+                noi++;
+
+            }
+
+
+            if (
+                status === "Livrată"
+            ) {
+
+                livrate++;
+
+            }
+
+
+            vanzari +=
+                Number(
+                    comanda.total
+                ) || 0;
+
+        }
+    );
+
+
+    document.getElementById(
+        "totalComenzi"
+    ).textContent =
+        comenzi.length;
+
+
+    document.getElementById(
+        "comenziNoi"
+    ).textContent =
+        noi;
+
+
+    document.getElementById(
+        "comenziLivrate"
+    ).textContent =
+        livrate;
+
+
+    document.getElementById(
+        "vanzari"
+    ).textContent =
+        vanzari.toFixed(2) +
+        " Lei";
+
+
+    if (
+        comenzi.length === 0
+    ) {
+
+        lista.innerHTML = `
+
+            <div class="gol">
+
+                <h2>
+                    📭 Nu există comenzi
+                </h2>
+
+                <p>
+                    Comenzile vor apărea aici.
+                </p>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    let html = "";
+
+
+    comenzi
+        .slice()
+        .reverse()
+        .forEach(
+            function(
+                comanda,
+                pozitieInLista
+            ) {
+
+
+                const indexReal =
+                    comenzi.length -
+                    1 -
+                    pozitieInLista;
+
+
+                const client =
+                    comanda.client ||
+                    {};
+
+
+                const produse =
+                    Array.isArray(
+                        comanda.produse
+                    )
+                    ? comanda.produse
+                    : [];
+
+
+                const status =
+                    comanda.status ||
+                    "Nouă";
+
+
+                let produseHTML =
+                    "";
+
+
+                produse.forEach(
+                    function(produs) {
+
+                        const pret =
+                            Number(
+                                produs.pret
+                            ) || 0;
+
+
+                        const cantitate =
+                            Number(
+                                produs.cantitate
+                            ) || 1;
+
+
+                        const totalProdus =
+                            pret *
+                            cantitate;
+
+
+                        produseHTML += `
+
+                            <div class="produs">
+
+                                <span>
+
+                                    <strong>
+                                        ${
+                                            produs.nume ||
+                                            "Produs"
+                                        }
+                                    </strong>
+
+                                    <br>
+
+                                    Cantitate:
+                                    ${cantitate}
+
+                                </span>
+
+
+                                <strong>
+
+                                    ${
+                                        totalProdus.toFixed(2)
+                                    }
+                                    Lei
+
+                                </strong>
+
+                            </div>
+
+                        `;
+
+                    }
+                );
+
+
+                html += `
+
+                    <div class="comanda">
+
+
+                        <div class="antet">
+
+                            <div class="numar">
+
+                                ${
+                                    comanda.numar ||
+                                    "Comandă"
+                                }
+
+                            </div>
+
+
+                            <div>
+
+                                ${
+                                    comanda.data ||
+                                    ""
+                                }
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="client">
+
+                            <h3>
+                                👤 Client
+                            </h3>
+
+
+                            <p>
+
+                                <strong>
+                                    Nume:
+                                </strong>
+
+                                ${
+                                    client.nume ||
+                                    "-"
+                                }
+
+                            </p>
+
+
+                            <p>
+
+                                <strong>
+                                    Telefon:
+                                </strong>
+
+                                ${
+                                    client.telefon ||
+                                    "-"
+                                }
+
+                            </p>
+
+
+                            <p>
+
+                                <strong>
+                                    Email:
+                                </strong>
+
+                                ${
+                                    client.email ||
+                                    "-"
+                                }
+
+                            </p>
+
+
+                            <p>
+
+                                <strong>
+                                    Adresă:
+                                </strong>
+
+                                ${
+                                    client.adresa ||
+                                    "-"
+                                }
+
+                            </p>
+
+
+                            <p>
+
+                                <strong>
+                                    Localitate:
+                                </strong>
+
+                                ${
+                                    client.localitate ||
+                                    "-"
+                                }
+
+                            </p>
+
+
+                            <p>
+
+                                <strong>
+                                    Județ:
+                                </strong>
+
+                                ${
+                                    client.judet ||
+                                    "-"
+                                }
+
+                            </p>
+
+
+                            <p>
+
+                                <strong>
+                                    Cod poștal:
+                                </strong>
+
+                                ${
+                                    client.codPostal ||
+                                    "-"
+                                }
+
+                            </p>
+
+
+                            <p>
+
+                                <strong>
+                                    Observații:
+                                </strong>
+
+                                ${
+                                    client.observatii ||
+                                    "-"
+                                }
+
+                            </p>
+
+                        </div>
+
+
+                        <h3>
+                            🛍️ Produse comandate
+                        </h3>
+
+
+                        ${produseHTML}
+
+
+                        <div class="rand">
+
+                            <span>
+                                Subtotal:
+                            </span>
+
+                            <strong>
+
+                                ${
+                                    (
+                                        Number(
+                                            comanda.subtotal
+                                        ) || 0
+                                    ).toFixed(2)
+                                }
+
+                                Lei
+
+                            </strong>
+
+                        </div>
+
+
+                        <div class="rand">
+
+                            <span>
+                                Livrare:
+                            </span>
+
+                            <strong>
+
+                                ${
+                                    (
+                                        Number(
+                                            comanda.livrare
+                                        ) || 0
+                                    ).toFixed(2)
+                                }
+
+                                Lei
+
+                            </strong>
+
+                        </div>
+
+
+                        <div class="rand">
+
+                            <span>
+                                Metoda livrare:
+                            </span>
+
+                            <strong>
+
+                                ${
+                                    comanda.metodaLivrare ||
+                                    "Curier Sameday"
+                                }
+
+                            </strong>
+
+                        </div>
+
+
+                        <div class="rand">
+
+                            <span>
+                                Plata:
+                            </span>
+
+                            <strong>
+
+                                ${
+                                    comanda.metodaPlata ||
+                                    comanda.plata ||
+                                    "-"
+                                }
+
+                            </strong>
+
+                        </div>
+
+
+                        <div class="total">
+
+                            <span>
+                                TOTAL
+                            </span>
+
+                            <span>
+
+                                ${
+                                    (
+                                        Number(
+                                            comanda.total
+                                        ) || 0
+                                    ).toFixed(2)
+                                }
+
+                                Lei
+
+                            </span>
+
+                        </div>
+
+
+                        <div class="status">
+
+                            <strong>
+                                Status comandă:
+                            </strong>
+
+
+                            <select
+                                onchange="
+                                    schimbaStatus(
+                                        ${indexReal},
+                                        this.value
+                                    )
+                                ">
+
+
+                                <option
+                                    value="Nouă"
+                                    ${
+                                        status ===
+                                        "Nouă"
+                                        ? "selected"
+                                        : ""
+                                    }>
+
+                                    🆕 Nouă
+
+                                </option>
+
+
+                                <option
+                                    value="Pregătită"
+                                    ${
+                                        status ===
+                                        "Pregătită"
+                                        ? "selected"
+                                        : ""
+                                    }>
+
+                                    📦 Pregătită
+
+                                </option>
+
+
+                                <option
+                                    value="Expediată"
+                                    ${
+                                        status ===
+                                        "Expediată"
+                                        ? "selected"
+                                        : ""
+                                    }>
+
+                                    🚚 Expediată
+
+                                </option>
+
+
+                                <option
+                                    value="Livrată"
+                                    ${
+                                        status ===
+                                        "Livrată"
+                                        ? "selected"
+                                        : ""
+                                    }>
+
+                                    ✅ Livrată
+
+                                </option>
+
+
+                                <option
+                                    value="Anulată"
+                                    ${
+                                        status ===
+                                        "Anulată"
+                                        ? "selected"
+                                        : ""
+                                    }>
+
+                                    ❌ Anulată
+
+                                </option>
+
+
+                            </select>
+
+                        </div>
+
+
+                        <button
+                            class="sterge"
+                            onclick="
+                                stergeComanda(
+                                    ${indexReal}
+                                )
+                            ">
+
+                            🗑️ Șterge comanda
+
+                        </button>
+
+
+                    </div>
+
+                `;
+
+            }
+        );
+
+
+    lista.innerHTML =
+        html;
+
+}
+
+
+/* =========================
+   SCHIMBĂ STATUS
+========================= */
+
+function schimbaStatus(
+    index,
+    status
+) {
+
+    const comenzi =
+        citesteComenzi();
+
+
+    if (
+        !comenzi[index]
+    ) {
+
+        return;
+
+    }
+
+
+    comenzi[index].status =
+        status;
+
+
+    salveazaComenzi(
+        comenzi
+    );
+
+
+    afiseazaComenzi();
+
+}
+
+
+/* =========================
+   ȘTERGE COMANDA
+========================= */
+
+function stergeComanda(
+    index
+) {
+
+    if (
+        !confirm(
+            "Sigur vrei să ștergi această comandă?"
+        )
+    ) {
+
+        return;
+
+    }
+
+
+    const comenzi =
+        citesteComenzi();
+
+
+    comenzi.splice(
+        index,
+        1
+    );
+
+
+    salveazaComenzi(
+        comenzi
+    );
+
+
+    afiseazaComenzi();
+
+}
+
+
+/* =========================
+   BUTON REFRESH
+========================= */
+
+document
+    .getElementById(
+        "refresh"
+    )
+    .addEventListener(
+        "click",
+        afiseazaComenzi
+    );
+
+
+/* =========================
+   ȘTERGE TOATE
+========================= */
+
+document
+    .getElementById(
+        "stergeToate"
+    )
+    .addEventListener(
+        "click",
+        function() {
+
+
+            if (
+                !confirm(
+                    "Sigur vrei să ștergi toate comenzile?"
+                )
+            ) {
+
+                return;
+
+            }
+
+
+            localStorage.removeItem(
+                "comenziRubySabi"
+            );
+
+
+            afiseazaComenzi();
+
+        }
+    );
+
+
+/* =========================
+   PORNIRE
+========================= */
+
+verificaSesiunea();
+
+</script>
+
+
+</body>
+
+</html>

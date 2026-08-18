@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Produse | Shop Ruby&Sabi</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #fff7fa;
+    color: #333;
+}
+
+header {
+    background: linear-gradient(135deg, #8e1850, #c52b78);
+    color: white;
+    padding: 22px 15px;
+    text-align: center;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 30px 18px;
+}
+
+.titlu {
+    text-align: center;
+    color: #9b174c;
+    margin-bottom: 25px;
+}
+
+.categorii {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 35px;
+}
+
+.categorii button {
+    border: none;
+    background: white;
+    color: #9b174c;
+    padding: 12px 18px;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 8px #0002;
+}
+
+.categorii button:hover,
+.categorii button.activ {
+    background: #9b174c;
+    color: white;
+}
+
+.categorie {
+    display: none;
+}
+
+.categorie.activ {
+    display: block;
+}
+
+.categorie-titlu {
+    color: #9b174c;
+    font-size: 28px;
+    border-bottom: 2px solid #efbfd1;
+    padding-bottom: 10px;
+    margin-bottom: 25px;
+}
+
+.produse {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.produs {
+    background: white;
+    border-radius: 20px;
+    padding: 18px;
+    text-align: center;
+    box-shadow: 0 4px 18px #0002;
+}
+
+.produs img {
+    width: 100%;
+    height: 360px;
+    object-fit: contain;
+    border-radius: 15px;
+}
+
+.produs h3 {
+    color: #9b174c;
+    font-size: 21px;
+    margin: 15px 0 10px;
+}
+
+.descriere {
+    line-height: 1.55;
+    color: #555;
+    font-size: 15px;
+}
+
+.cantitate {
+    font-weight: bold;
+    color: #555;
+    margin-top: 12px;
+}
+
+.stoc {
+    margin-top: 10px;
+    font-weight: bold;
+    color: #20733b;
+}
+
+.stoc.ultimele {
+    color: #d46b00;
+}
+
+.stoc.epuizat {
+    color: #c62828;
+}
+
+.pret {
+    color: #9b174c;
+    font-size: 29px;
+    font-weight: bold;
+    margin: 18px 0;
+}
+
+.buton {
+    border: none;
+    background: #9b174c;
+    color: white;
+    padding: 13px 23px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.buton:hover {
+    background: #741039;
+}
+
+.buton:disabled {
+    background: #999;
+    cursor: not-allowed;
+}
+
+.mesaj {
+    display: none;
+    margin-top: 15px;
+    padding: 12px;
+    background: #e8f8ed;
+    color: #20733b;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.vezi-cos {
+    display: inline-block;
+    margin-top: 7px;
+    color: #9b174c;
+    text-decoration: none;
+}
+
+.gol {
+    text-align: center;
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+}
+
+@media (max-width: 600px) {
+
+    .logo {
+        font-size: 25px;
+    }
+
+    .produs img {
+        height: 300px;
+    }
+
+    .categorie-titlu {
+        font-size: 24px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+💎 Shop Ruby&Sabi
+</div>
+
+<nav>
+<a href="index.html">🏠 Acasă</a>
+<a href="produse.html">🛍️ Produse</a>
+<a href="cos.html">🛒 Coș</a>
+</nav>
+
+</header>
+
+
+<div class="container">
+
+<h1 class="titlu">
+🛍️ Produsele noastre
+</h1>
+
+
+<div class="categorii">
+
+<button onclick="arataCategoria('toate', this)">
+🛍️ Toate
+</button>
+
+<button onclick="arataCategoria('cutii', this)">
+📦 Cutii MIX
+</button>
+
+<button onclick="arataCategoria('deodorante', this)">
+🧴 Deodorante
+</button>
+
+<button onclick="arataCategoria('sampoane', this)">
+🧴 Șampoane
+</button>
+
+<button onclick="arataCategoria('curatenie', this)">
+🧹 Curățenie
+</button>
+
+<button onclick="arataCategoria('ingrijire', this)">
+🧼 Îngrijire personală
+</button>
+
+</div>
+
+
+<!-- ========================= -->
+<!-- CUTII MIX -->
+<!-- ========================= -->
+
+<section id="cutii" class="categorie">
+
+<h2 class="categorie-titlu">
+📦 Cutii MIX
+</h2>
+
+<div class="produse">
+
+<div class="produs">
+
+<img src="cutie-mix-95.png"
+alt="Cutie MIX 10 produse">
+
+<h3>
+📦 Cutie MIX – 10 Produse
+</h3>
+
+<p class="descriere">
+Cutie cu 10 produse noi și sigilate
+pentru casă, curățenie și îngrijire
+personală. O combinație practică
+de produse utile pentru fiecare zi.
+</p>
+
+<div class="cantitate">
+📦 10 produse
+</div>
+
+<div class="stoc"
+id="stoc-cutie-mix">
+📦 În stoc: 1
+</div>
+
+<div class="pret">
+95 LEI
+</div>
+
+<button
+class="buton"
+id="buton-cutie-mix"
+onclick="adaugaInCos(
+'cutie-mix-95',
+'Cutie MIX – 10 Produse',
+95
+)">
+🛒 Adaugă în coș
+</button>
+
+<div id="mesaj-cutie" class="mesaj">
+✅ Produs adăugat în coș!
+<br>
+<a href="cos.html" class="vezi-cos">
+Vezi coșul →
+</a>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ========================= -->
+<!-- DEODORANTE -->
+<!-- ========================= -->
+
+<section id="deodorante" class="categorie">
+
+<h2 class="categorie-titlu">
+🧴 Deodorante
+</h2>
+
+<div class="produse">
+
+
+<!-- DOVE -->
+
+<div class="produs">
+
+<img src="dove-editat.png"
+alt="Dove Advanced Care Original">
+
+<h3>
+🧴 Dove Advanced Care Original
+</h3>
+
+<p class="descriere">
+Deodorant Dove Advanced Care Original,
+potrivit pentru utilizarea zilnică.
+Oferă protecție eficientă și o
+senzație plăcută de prospețime.
+Produs nou și sigilat.
+</p>
+
+<div class="cantitate">
+📦 250 ml
+</div>
+
+<div class="stoc" id="stoc-dove">
+📦 În stoc: 4
+</div>
+
+<div class="pret">
+16 LEI
+</div>
+
+<button
+class="buton"
+id="buton-dove"
+onclick="adaugaInCos(
+'dove-250',
+'Dove Advanced Care Original 250 ml',
+16
+)">
+🛒 Adaugă în coș
+</button>
+
+<div id="mesaj-dove" class="mesaj">
+✅ Produs adăugat în coș!
+<br>
+<a href="cos.html" class="vezi-cos">
+Vezi coșul →
+</a>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ========================= -->
+<!-- ȘAMPOANE -->
+<!-- ========================= -->
+
+<section id="sampoane" class="categorie">
+
+<h2 class="categorie-titlu">
+🧴 Șampoane
+</h2>
+
+<div class="produse">
+
+
+<!-- HEAD & SHOULDERS -->
+
+<div class="produs">
+
+<img
+src="head-shoulders-menthol-330.png"
+alt="Head & Shoulders Menthol Fresh 2in1 330 ml"
+>
+
+<h3>
+🧴 Head & Shoulders Menthol Fresh 2in1
+</h3>
+
+<p class="descriere">
+Head & Shoulders Menthol Fresh 2in1,
+șampon și balsam pentru o senzație
+intensă de prospețime.
+Formula ajută la curățarea părului
+și a scalpului, lăsând o senzație
+răcoritoare de mentol.
+Ideal pentru utilizarea zilnică.
+</p>
+
+<div class="cantitate">
+📦 330 ml
+</div>
+
+<div class="stoc" id="stoc-head-shoulders">
+📦 În stoc: 3
+</div>
+
+<div class="pret">
+16 LEI
+</div>
+
+<button
+class="buton"
+id="buton-head-shoulders"
+onclick="adaugaInCos(
+'head-shoulders-menthol-330',
+'Head & Shoulders Menthol Fresh 2in1 330 ml',
+16
+)">
+🛒 Adaugă în coș
+</button>
+
+<div id="mesaj-headshoulders" class="mesaj">
+✅ Produs adăugat în coș!
+<br>
+<a href="cos.html" class="vezi-cos">
+Vezi coșul →
+</a>
+</div>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+<!-- ========================= -->
+<!-- CURĂȚENIE -->
+<!-- ========================= -->
+
+<section id="curatenie" class="categorie">
+
+<h2 class="categorie-titlu">
+🧹 Produse pentru curățenie
+</h2>
+
+<div class="produse">
+
+
+<!-- CREAM SOAP -->
+
+<div class="produs">
+
+<img src="cream-soap.png"
+alt="Cream Soap 1000 ml">
+
+<h3>
+🧼 Cream Soap cu glicerină
+</h3>
+
+<p class="descriere">
+Săpun lichid Cream Soap cu glicerină,
+ideal pentru utilizarea zilnică.
+Curăță eficient și lasă o senzație
+plăcută de prospețime.
+Glicerina ajută la menținerea pielii
+catifelate.
+</p>
+
+<div class="cantitate">
+📦 1000 ml
+</div>
+
+<div class="stoc" id="stoc-cream-soap">
+📦 În stoc: 3
+</div>
+
+<div class="pret">
+9 LEI
+</div>
+
+<button
+class="buton"
+id="buton-cream-soap"
+onclick="adaugaInCos(
+'cream-soap',
+'Cream Soap cu glicerină 1000 ml',
+9
+)">
+🛒 Adaugă în coș
+</button>
+
+<div id="mesaj-cream" class="mesaj">
+✅ Produs adăugat în coș!
+<br>
+<a href="cos.html" class="vezi-cos">
+Vezi coșul →
+</a>
+</div>
+
+</div>
+
+
+<!-- CHANTECLAIR -->
+
+<div class="produs">
+
+<img src="chanteclair-sgrassatore.png"
+alt="Chanteclair Sgrassatore Candeggina">
+
+<h3>
+🧹 Chanteclair Sgrassatore Candeggina
+</h3>
+
+<p class="descriere">
+Degresant Chanteclair cu înălbitor,
+ideal pentru curățarea și igienizarea
+suprafețelor din locuință.
+Ajută la îndepărtarea murdăriei
+și a petelor dificile.
+Produs nou și sigilat.
+</p>
+
+<div class="cantitate">
+📦 625 ml
+</div>
+
+<div class="stoc" id="stoc-chanteclair">
+📦 În stoc: 3
+</div>
+
+<div class="pret">
+14 LEI
+</div>
+
+<button
+class="buton"
+id="buton-chanteclair"
+onclick="adaugaInCos(
+'chanteclair-625',
+'Chanteclair Sgrassatore Candeggina 625 ml',
+14
+)">
+🛒 Adaugă în coș
+</button>
+
+<div id="mesaj-chanteclair" class="mesaj">
+✅ Produs adăugat în coș!
+<br>
+<a href="cos.html" class="vezi-cos">
+Vezi coșul →
+</a>
+</div>
+
+</div>
+
+
+<!-- SPARK -->
+
+<div class="produs">
+
+<img src="spark-lavanda.png"
+alt="Spark detergent vase Lavandă 700 ml">
+
+<h3>
+🧽 Spark Detergent pentru Vase – Lavandă
+</h3>
+
+<p class="descriere">
+Detergent lichid pentru vase Spark,
+cu parfum de lavandă.
+Formula concentrată ajută la
+îndepărtarea eficientă a murdăriei
+și grăsimii, lăsând vasele curate
+și strălucitoare.
+Ideal pentru utilizarea zilnică.
+</p>
+
+<div class="cantitate">
+📦 700 ml
+</div>
+
+<div class="stoc" id="stoc-spark">
+📦 În stoc: 2
+</div>
+
+<div class="pret">
+13 LEI
+</div>
+
+<button
+class="buton"
+id="buton-spark"
+onclick="adaugaInCos(
+'spark-lavanda-700',
+'Spark Detergent pentru Vase Lavandă 700 ml',
+13
+)">
+🛒 Adaugă în coș
+</button>
+
+<div id="mesaj-spark" class="mesaj">
+✅ Produs adăugat în coș!
+<br>
+<a href="cos.html" class="vezi-cos">
+Vezi coșul →
+</a>
+</div>
+
+</div>
+
+
+<!-- DADA PROSOP -->
+
+<div class="produs">
+
+<img src="dada-prosop-hartie.png"
+alt="Dada Prosop de Hârtie 1 rolă">
+
+<h3>
+🧻 Dada Prosop de Hârtie
+</h3>
+
+<p class="descriere">
+Prosop de hârtie Dada, practic,
+rezistent și absorbant.
+Ideal pentru bucătărie, curățenie
+și utilizarea de zi cu zi.
+</p>
+
+<div class="cantitate">
+📦 1 rolă
+</div>
+
+<div class="stoc" id="stoc-dada-prosop">
+📦 În stoc: 3
+</div>
+
+<div class="pret">
+7 LEI
+</div>
+
+<button
+class="buton"
+id="buton-dada-prosop"
+onclick="adaugaInCos(
+'dada-prosop-hartie',
+'Dada Prosop de Hârtie – 1 rolă',
+7
+)">
+🛒 Adaugă în coș
+</button>
+
+<div id="mesaj-dada" class="mesaj">
+✅ Produs adăugat în coș!
+<br>
+<a href="cos.html" class="vezi-cos">
+Vezi coșul →
+</a>
+</div>
+
+</div>
+
+
+<!-- BUREȚI -->
+
+<div class="produs">
+
+<img src="bureti-bucatarie-5.png"
+alt="Bureți de bucătărie 5 bucăți">
+
+<h3>
+🧽 Bureți de bucătărie – 5 bucăți
+</h3>
+
+<p class="descriere">
+Set de 5 bureți de bucătărie,
+eficienți și rezistenți.
+Ideali pentru vase, chiuvete,
+aragaz, baie și diverse suprafețe.
+</p>
+
+<div class="cantitate">
+📦 5 bucăți/set
+</div>
+
+<div class="stoc" id="stoc-bureti">
+📦 În stoc: 3 seturi
+</div>
+
+<div class="pret">
+5 LEI
+</div>
+
+<button
+class="buton"
+id="buton-bureti"
+onclick="adaugaInCos(
+'bureti-bucatarie-5',
+'Bureți de bucătărie – 5 bucăți',
+5
+)">
+🛒 Adaugă în coș
+</button>
+
+<div id="mesaj-bureti" class="mesaj">
+✅ Produs adăugat în coș!
+<br>
+<a href="cos.html" class="vezi-cos">
+Vezi coșul →
+</a>
+</div>
+
+</div>
+
+
+<!-- DADA LAVETE -->
+
+<div class="produs">
+
+<img src="dada-lavete-3.png"
+alt="Dada Lavete Universale 3 bucăți">
+
+<h3>
+🧽 Dada Lavete Universale – 3 bucăți
+</h3>
+
+<p class="descriere">
+Set de 3 lavete universale Dada,
+rezistente, absorbante și practice.
+Ideale pentru bucătărie, baie,
+mobilier, mașină și geamuri.
+</p>
+
+<div class="cantitate">
+📦 3 bucăți/set
+</div>
+
+<div class="stoc" id="stoc-dada-lavete">
+📦 În stoc: 6 seturi
+</div>
+
+<div class="pret">
+5 LEI
+</div>
+
+<button
+class="buton"
+id="buton-dada-lavete"
+onclick="adaugaInCos(
+'dada-lavete-3',
+'Dada Lavete Universale – 3 bucăți',
+5
+)">
+🛒 Adaugă în coș
+</button>
+
+<div id="mesaj-lavete" class="mesaj">
+✅ Produs adăugat în coș!
+<br>
+<a href="cos.html" class="vezi-cos">
+Vezi coșul →
+</a>
+</div>
+
+</div>
+
+
+<!-- DADA MICROFIBRĂ -->
+
+<div class="produs">
+
+<img src="dada-microfibra.png"
+alt="Dada Lavetă Universală din Microfibră">
+
+<h3>
+🧽 Dada Lavetă Universală din Microfibră
+</h3>
+
+<p class="descriere">
+Lavetă universală Dada din microfibră,
+absorbantă și rezistentă.
+Ideală pentru bucătărie, baie,
+mobilier, mașină și geamuri.
+Curăță eficient și se poate reutiliza.
+</p>
+
+<div class="cantitate">
+📦 1 bucată
+</div>
+
+<div class="stoc" id="stoc-dada-microfibra">
+📦 În stoc: 6
+</div>
+
+<div class="pret">
+5 LEI
+</div>
+
+<button
+class="buton"
+id="buton-dada-microfibra"
+onclick="adaugaInCos(
+'dada-microfibra',
+'Dada Lavetă Universală din Microfibră',
+5
+)">
+🛒 Adaugă în coș
+</button>
+
+<div id="mesaj-microfibra" class="mesaj">
+✅ Produs adăugat în coș!
+<br>
+<a href="cos.html" class="vezi-cos">
+Vezi coșul →
+</a>
+</div>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+<!-- ========================= -->
+<!-- ÎNGRIJIRE PERSONALĂ -->
+<!-- ========================= -->
+
+<section id="ingrijire" class="categorie">
+
+<h2 class="categorie-titlu">
+🧼 Îngrijire personală
+</h2>
+
+<div class="produse">
+
+
+<!-- BION -->
+
+<div class="produs">
+
+<img src="bion-gel-dus.png"
+alt="Bion Shower Gel 946 ml">
+
+<h3>
+🧴 Bion Shower Gel Strawberry & Melissa
+</h3>
+
+<p class="descriere">
+Gel de duș cu extract de căpșuni
+și melisă, potrivit pentru utilizarea
+zilnică. Curăță delicat pielea și
+lasă o senzație plăcută de prospețime.
+</p>
+
+<div class="cantitate">
+📦 946 ml
+</div>
+
+<div class="stoc" id="stoc-bion">
+📦 În stoc: 3
+</div>
+
+<div class="pret">
+15 LEI
+</div>
+
+<button
+class="buton"
+id="buton-bion"
+onclick="adaugaInCos(
+'bion-gel-dus-946',
+'Bion Shower Gel Strawberry & Melissa 946 ml',
+15
+)">
+🛒 Adaugă în coș
+</button>
+
+<div id="mesaj-bion" class="mesaj">
+✅ Produs adăugat în coș!
+<br>
+<a href="cos.html" class="vezi-cos">
+Vezi coșul →
+</a>
+</div>
+
+</div>
+
+
+<!-- DOVE SĂPUN -->
+
+<div class="produs">
+
+<img src="dove-sapun.png"
+alt="Dove Purely Pampering 90 g">
+
+<h3>
+🧼 Dove Purely Pampering
+</h3>
+
+<p class="descriere">
+Săpun solid Dove cu unt de shea,
+creat pentru o curățare delicată
+și o senzație plăcută de îngrijire.
+</p>
+
+<div class="cantitate">
+📦 90 g
+</div>
+
+<div class="stoc" id="stoc-dove-sapun">
+📦 În stoc: 3
+</div>
+
+<div class="pret">
+5 LEI
+</div>
+
+<button
+class="buton"
+id="buton-dove-sapun"
+onclick="adaugaInCos(
+'dove-sapun-90g',
+'Dove Purely Pampering săpun solid 90 g',
+5
+)">
+🛒 Adaugă în coș
+</button>
+
+<div id="mesaj-sapun" class="mesaj">
+✅ Produs adăugat în coș!
+<br>
+<a href="cos.html" class="vezi-cos">
+Vezi coșul →
+</a>
+</div>
+
+</div>
+
+
+<!-- OLIVON MAGNOLIA -->
+
+<div class="produs">
+
+<img src="olivon-gel-dus.png"
+alt="Olivon Gel de Duș Dermo Magnolia 750 ml">
+
+<h3>
+🧴 Olivon Gel de Duș Dermo Magnolia
+</h3>
+
+<p class="descriere">
+Gel de duș Olivon Dermo Magnolia,
+cu parfum delicat de magnolie.
+Curăță delicat și lasă pielea
+curată, catifelată și parfumată.
+</p>
+
+<div class="cantitate">
+📦 750 ml
+</div>
+
+<div class="stoc" id="stoc-olivon">
+📦 În stoc: 1
+</div>
+
+<div class="pret">
+10 LEI
+</div>
+
+<button
+class="buton"
+id="buton-olivon"
+onclick="adaugaInCos(
+'olivon-gel-dus-750',
+'Olivon Gel de Duș Dermo Magnolia 750 ml',
+10
+)">
+🛒 Adaugă în coș
+</button>
+
+<div id="mesaj-olivon" class="mesaj">
+✅ Produs adăugat în coș!
+<br>
+<a href="cos.html" class="vezi-cos">
+Vezi coșul →
+</a>
+</div>
+
+</div>
+
+
+<!-- FRESH FEEL -->
+
+<div class="produs">
+
+<img src="fresh-feel-avocado.png"
+alt="Fresh Feel Shower Gel Avocado 750 ml">
+
+<h3>
+🧴 Fresh Feel Shower Gel Avocado
+</h3>
+
+<p class="descriere">
+Gel de duș Fresh Feel cu extract
+de avocado, potrivit pentru
+utilizarea zilnică.
+Curăță delicat și oferă o senzație
+plăcută de prospețime.
+</p>
+
+<div class="cantitate">
+📦 750 ml
+</div>
+
+<div class="stoc" id="stoc-fresh">
+📦 În stoc: 2
+</div>
+
+<div class="pret">
+10 LEI
+</div>
+
+<button
+class="buton"
+id="buton-fresh"
+onclick="adaugaInCos(
+'fresh-feel-avocado-750',
+'Fresh Feel Shower Gel Avocado 750 ml',
+10
+)">
+🛒 Adaugă în coș
+</button>
+
+<div id="mesaj-fresh" class="mesaj">
+✅ Produs adăugat în coș!
+<br>
+<a href="cos.html" class="vezi-cos">
+Vezi coșul →
+</a>
+</div>
+
+</div>
+
+
+<!-- OLIVON ULEI DE MĂSLINE -->
+
+<div class="produs">
+
+<img src="olivon-ulei-masline.png"
+alt="Olivon Gel de Duș Dermo Ulei de Măsline 750 ml">
+
+<h3>
+🧴 Olivon Gel de Duș Dermo – Ulei de Măsline
+</h3>
+
+<p class="descriere">
+Gel de duș Olivon Dermo cu ulei
+de măsline.
+Curăță delicat și hidratează pielea,
+lăsând-o catifelată și plăcut parfumată.
+</p>
+
+<div class="cantitate">
+📦 750 ml
+</div>
+
+<div class="stoc" id="stoc-olivon-masline">
+📦 În stoc: 1
+</div>
+
+<div class="pret">
+10 LEI
+</div>
+
+<button
+class="buton"
+id="buton-olivon-masline"
+onclick="adaugaInCos(
+'olivon-ulei-masline-750',
+'Olivon Gel de Duș Dermo Ulei de Măsline 750 ml',
+10
+)">
+🛒 Adaugă în coș
+</button>
+
+<div id="mesaj-olivon-masline" class="mesaj">
+✅ Produs adăugat în coș!
+<br>
+<a href="cos.html" class="vezi-cos">
+Vezi coșul →
+</a>
+</div>
+
+</div>
+
+
+</div>
+
+</section>
+
+</div>
+
+
+<script>
+
+/* =========================================
+   STOCURI
+========================================= */
+
+const stocInitial = {
+
+    "cutie-mix-95": 1,
+
+    "dove-250": 4,
+
+    "head-shoulders-menthol-330": 3,
+
+    "cream-soap": 3,
+
+    "chanteclair-625": 3,
+
+    "spark-lavanda-700": 2,
+
+    "dada-prosop-hartie": 3,
+
+    "bureti-bucatarie-5": 3,
+
+    "dada-lavete-3": 6,
+
+    "dada-microfibra": 6,
+
+    "bion-gel-dus-946": 3,
+
+    "dove-sapun-90g": 3,
+
+    "olivon-gel-dus-750": 1,
+
+    "fresh-feel-avocado-750": 2,
+
+    "olivon-ulei-masline-750": 1
+
+};
+
+
+/* =========================================
+   CITIM STOCUL SALVAT
+========================================= */
+
+function obtineStocuri() {
+
+    let stocuri;
+
+    try {
+
+        stocuri = JSON.parse(
+            localStorage.getItem("stocRubySabi")
+        );
+
+    } catch (e) {
+
+        stocuri = null;
+
+    }
+
+    if (!stocuri) {
+
+        stocuri = {
+            ...stocInitial
+        };
+
+        localStorage.setItem(
+            "stocRubySabi",
+            JSON.stringify(stocuri)
+        );
+    }
+
+    return stocuri;
+}
+
+
+/* =========================================
+   ELEMENTELE FIECĂRUI PRODUS
+========================================= */
+
+const elementeStoc = {
+
+    "cutie-mix-95": {
+        stoc: "stoc-cutie-mix",
+        buton: "buton-cutie-mix"
+    },
+
+    "dove-250": {
+        stoc: "stoc-dove",
+        buton: "buton-dove"
+    },
+
+    "head-shoulders-menthol-330": {
+        stoc: "stoc-head-shoulders",
+        buton: "buton-head-shoulders"
+    },
+
+    "cream-soap": {
+        stoc: "stoc-cream-soap",
+        buton: "buton-cream-soap"
+    },
+
+    "chanteclair-625": {
+        stoc: "stoc-chanteclair",
+        buton: "buton-chanteclair"
+    },
+
+    "spark-lavanda-700": {
+        stoc: "stoc-spark",
+        buton: "buton-spark"
+    },
+
+    "dada-prosop-hartie": {
+        stoc: "stoc-dada-prosop",
+        buton: "buton-dada-prosop"
+    },
+
+    "bureti-bucatarie-5": {
+        stoc: "stoc-bureti",
+        buton: "buton-bureti"
+    },
+
+    "dada-lavete-3": {
+        stoc: "stoc-dada-lavete",
+        buton: "buton-dada-lavete"
+    },
+
+    "dada-microfibra": {
+        stoc: "stoc-dada-microfibra",
+        buton: "buton-dada-microfibra"
+    },
+
+    "bion-gel-dus-946": {
+        stoc: "stoc-bion",
+        buton: "buton-bion"
+    },
+
+    "dove-sapun-90g": {
+        stoc: "stoc-dove-sapun",
+        buton: "buton-dove-sapun"
+    },
+
+    "olivon-gel-dus-750": {
+        stoc: "stoc-olivon",
+        buton: "buton-olivon"
+    },
+
+    "fresh-feel-avocado-750": {
+        stoc: "stoc-fresh",
+        buton: "buton-fresh"
+    },
+
+    "olivon-ulei-masline-750": {
+        stoc: "stoc-olivon-masline",
+        buton: "buton-olivon-masline"
+    }
+
+};
+
+
+/* =========================================
+   ACTUALIZARE STOC PE ECRAN
+========================================= */
+
+function actualizeazaStoc(id) {
+
+    const stocuri = obtineStocuri();
+
+    const cantitate = stocuri[id] || 0;
+
+    const element = elementeStoc[id];
+
+    if (!element) {
+        return;
+    }
+
+    const stocElement =
+        document.getElementById(element.stoc);
+
+    const butonElement =
+        document.getElementById(element.buton);
+
+
+    if (cantitate <= 0) {
+
+        if (stocElement) {
+
+            stocElement.innerHTML =
+                "❌ STOC EPUIZAT";
+
+            stocElement.className =
+                "stoc epuizat";
+        }
+
+        if (butonElement) {
+
+            butonElement.disabled = true;
+
+            butonElement.innerHTML =
+                "❌ Stoc epuizat";
+        }
+
+        return;
+    }
+
+
+    if (stocElement) {
+
+        stocElement.innerHTML =
+            "📦 În stoc: " + cantitate;
+
+        if (cantitate === 1) {
+
+            stocElement.className =
+                "stoc ultimele";
+
+        } else {
+
+            stocElement.className =
+                "stoc";
+        }
+    }
+
+
+    if (butonElement) {
+
+        butonElement.disabled = false;
+
+        butonElement.innerHTML =
+            "🛒 Adaugă în coș";
+    }
+
+}
+
+
+/* =========================================
+   ACTUALIZĂM TOATE STOCURILE
+========================================= */
+
+function actualizeazaToateStocurile() {
+
+    Object.keys(stocInitial).forEach(
+        function(id) {
+
+            actualizeazaStoc(id);
+
+        }
+    );
+
+}
+
+
+/* =========================================
+   CATEGORII
+========================================= */
+
+function arataCategoria(categorie, buton) {
+
+    const toate =
+        document.querySelectorAll(".categorie");
+
+    toate.forEach(function(element) {
+
+        element.classList.remove("activ");
+
+    });
+
+
+    const butoane =
+        document.querySelectorAll(".categorii button");
+
+    butoane.forEach(function(element) {
+
+        element.classList.remove("activ");
+
+    });
+
+
+    if (categorie === "toate") {
+
+        toate.forEach(function(element) {
+
+            element.classList.add("activ");
+
+        });
+
+    } else {
+
+        const sectiune =
+            document.getElementById(categorie);
+
+        if (sectiune) {
+
+            sectiune.classList.add("activ");
+
+        }
+
+    }
+
+
+    if (buton) {
+
+        buton.classList.add("activ");
+
+    }
+
+}
+
+
+/* =========================================
+   ADAUGARE ÎN COȘ + SCĂDERE STOC
+========================================= */
+
+function adaugaInCos(id, nume, pret) {
+
+    const stocuri =
+        obtineStocuri();
+
+
+    if (!stocuri[id] || stocuri[id] <= 0) {
+
+        actualizeazaStoc(id);
+
+        return;
+
+    }
+
+
+    let cos = [];
+
+    try {
+
+        cos = JSON.parse(
+            localStorage.getItem("cosRubySabi") || "[]"
+        );
+
+    } catch (e) {
+
+        cos = [];
+
+    }
+
+
+    const existent =
+        cos.find(function(produs) {
+
+            return produs.id === id;
+
+        });
+
+
+    if (existent) {
+
+        existent.cantitate =
+            (Number(existent.cantitate) || 1) + 1;
+
+    } else {
+
+        cos.push({
+
+            id: id,
+
+            nume: nume,
+
+            pret: Number(pret),
+
+            cantitate: 1
+
+        });
+
+    }
+
+
+    /* SCĂDEM O BUCATĂ DIN STOC */
+
+    stocuri[id] =
+        stocuri[id] - 1;
+
+
+    localStorage.setItem(
+        "cosRubySabi",
+        JSON.stringify(cos)
+    );
+
+
+    localStorage.setItem(
+        "stocRubySabi",
+        JSON.stringify(stocuri)
+    );
+
+
+    actualizeazaStoc(id);
+
+
+    const mesaje = {
+
+        "cutie-mix-95":
+            "mesaj-cutie",
+
+        "dove-250":
+            "mesaj-dove",
+
+        "head-shoulders-menthol-330":
+            "mesaj-headshoulders",
+
+        "cream-soap":
+            "mesaj-cream",
+
+        "chanteclair-625":
+            "mesaj-chanteclair",
+
+        "spark-lavanda-700":
+            "mesaj-spark",
+
+        "dada-prosop-hartie":
+            "mesaj-dada",
+
+        "bureti-bucatarie-5":
+            "mesaj-bureti",
+
+        "dada-lavete-3":
+            "mesaj-lavete",
+
+        "dada-microfibra":
+            "mesaj-microfibra",
+
+        "bion-gel-dus-946":
+            "mesaj-bion",
+
+        "dove-sapun-90g":
+            "mesaj-sapun",
+
+        "olivon-gel-dus-750":
+            "mesaj-olivon",
+
+        "fresh-feel-avocado-750":
+            "mesaj-fresh",
+
+        "olivon-ulei-masline-750":
+            "mesaj-olivon-masline"
+
+    };
+
+
+    if (mesaje[id]) {
+
+        const mesaj =
+            document.getElementById(mesaje[id]);
+
+        if (mesaj) {
+
+            mesaj.style.display = "block";
+
+        }
+
+    }
+
+}
+
+
+/* =========================================
+   PORNIREA PAGINII
+========================================= */
+
+window.addEventListener(
+    "DOMContentLoaded",
+    function() {
+
+        arataCategoria(
+            "toate",
+            null
+        );
+
+        actualizeazaToateStocurile();
+
+    }
+);
+
+</script>
+
+</body>
+</html>

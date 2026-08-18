@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Finalizare comandă | Shop Ruby&Sabi</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #fff7fa;
+    color: #333;
+}
+
+header {
+    background: linear-gradient(135deg, #8e1850, #c52b78);
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.pagina {
+    max-width: 950px;
+    margin: auto;
+    padding: 35px 20px;
+}
+
+h1 {
+    text-align: center;
+    color: #9b174c;
+    margin-bottom: 35px;
+}
+
+.cutie {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 4px 18px #0002;
+    margin-bottom: 25px;
+}
+
+.cutie h2 {
+    color: #9b174c;
+    margin-top: 0;
+}
+
+.produs {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.produs:last-child {
+    border-bottom: none;
+}
+
+.produs-nume {
+    flex: 1;
+    font-weight: bold;
+}
+
+.produs-cantitate {
+    color: #777;
+}
+
+.produs-pret {
+    font-weight: bold;
+    color: #9b174c;
+}
+
+.rand {
+    display: flex;
+    justify-content: space-between;
+    margin: 12px 0;
+    font-size: 17px;
+}
+
+.livrare {
+    color: #9b174c;
+    font-weight: bold;
+}
+
+.total {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 2px solid #9b174c;
+    font-size: 25px;
+    font-weight: bold;
+    color: #9b174c;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-top: 16px;
+    margin-bottom: 6px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: Arial, sans-serif;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.optiune {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff7fa;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 10px 0;
+    cursor: pointer;
+}
+
+.optiune input {
+    width: auto;
+}
+
+.nota-livrare {
+    background: #fff0f5;
+    color: #9b174c;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 15px;
+    line-height: 1.5;
+}
+
+.buton {
+    width: 100%;
+    padding: 17px;
+    border: none;
+    border-radius: 30px;
+    background: #9b174c;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.buton:hover {
+    background: #741039;
+}
+
+.mesaj {
+    display: none;
+    background: #e7f8ec;
+    color: #176b2c;
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.numar {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.inapoi {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 22px;
+    background: #9b174c;
+    color: white;
+    border-radius: 25px;
+    text-decoration: none;
+}
+
+.gol {
+    text-align: center;
+    padding: 30px;
+}
+
+.gol a {
+    display: inline-block;
+    margin-top: 15px;
+    background: #9b174c;
+    color: white;
+    padding: 13px 25px;
+    border-radius: 25px;
+    text-decoration: none;
+}
+
+.whatsapp {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 14px 22px;
+    background: #25D366;
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+}
+
+@media(max-width: 650px) {
+
+    .produs {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .total {
+        font-size: 21px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+<div class="logo">
+💎 Shop Ruby&Sabi
+</div>
+
+<nav>
+
+<a href="index.html">
+🏠 Acasă
+</a>
+
+<a href="produse.html">
+🛍️ Produse
+</a>
+
+<a href="livrare-retur.html">
+🚚 Livrare și retur
+</a>
+
+<a href="termeni-conditii.html">
+📋 Termeni și condiții
+</a>
+
+<a href="politica-confidentialitate.html">
+🔒 Confidențialitate
+</a>
+
+<a href="cos.html">
+🛒 Coș
+</a>
+
+</nav>
+
+</header>
+
+
+<main class="pagina">
+
+<h1>
+📝 Finalizare comandă
+</h1>
+
+
+<!-- =========================
+     REZUMAT COMANDĂ
+========================= -->
+
+<div class="cutie">
+
+<h2>
+🛒 Rezumatul comenzii
+</h2>
+
+<div id="listaProduse"></div>
+
+
+<div class="rand">
+
+<span>
+Subtotal:
+</span>
+
+<strong id="subtotal">
+0 Lei
+</strong>
+
+</div>
+
+
+<div class="rand">
+
+<span>
+🚚 Livrare Sameday:
+</span>
+
+<strong
+id="livrare"
+class="livrare">
+
+25.00 Lei
+
+</strong>
+
+</div>
+
+
+<div class="total">
+
+<span>
+TOTAL:
+</span>
+
+<span id="total">
+0 Lei
+</span>
+
+</div>
+
+</div>
+
+
+<!-- =========================
+     DATE CLIENT
+========================= -->
+
+<div class="cutie">
+
+<h2>
+👤 Datele tale
+</h2>
+
+<form id="formular">
+
+
+<label for="nume">
+Nume și prenume *
+</label>
+
+<input
+id="nume"
+type="text"
+required
+placeholder="Nume și prenume">
+
+
+<label for="telefon">
+Telefon *
+</label>
+
+<input
+id="telefon"
+type="tel"
+required
+placeholder="07XXXXXXXX">
+
+
+<label for="email">
+Email *
+</label>
+
+<input
+id="email"
+type="email"
+required
+placeholder="email@example.com">
+
+
+<label for="judet">
+Județ *
+</label>
+
+<select id="judet" required>
+
+<option value="">
+Alege județul
+</option>
+
+<option>Alba</option>
+<option>Arad</option>
+<option>Argeș</option>
+<option>Bacău</option>
+<option>Bihor</option>
+<option>Bistrița-Năsăud</option>
+<option>Botoșani</option>
+<option>Brașov</option>
+<option>Brăila</option>
+<option>București</option>
+<option>Buzău</option>
+<option>Caraș-Severin</option>
+<option>Călărași</option>
+<option>Cluj</option>
+<option>Constanța</option>
+<option>Covasna</option>
+<option>Dâmbovița</option>
+<option>Dolj</option>
+<option>Galați</option>
+<option>Giurgiu</option>
+<option>Gorj</option>
+<option>Harghita</option>
+<option>Hunedoara</option>
+<option>Ialomița</option>
+<option>Iași</option>
+<option>Ilfov</option>
+<option>Maramureș</option>
+<option>Mehedinți</option>
+<option>Mureș</option>
+<option>Neamț</option>
+<option>Olt</option>
+<option>Prahova</option>
+<option>Sălaj</option>
+<option>Satu Mare</option>
+<option>Sibiu</option>
+<option>Suceava</option>
+<option>Teleorman</option>
+<option>Timiș</option>
+<option>Tulcea</option>
+<option>Vâlcea</option>
+<option>Vaslui</option>
+<option>Vrancea</option>
+
+</select>
+
+
+<label for="localitate">
+Localitate *
+</label>
+
+<input
+id="localitate"
+type="text"
+required
+placeholder="Localitate">
+
+
+<label for="adresa">
+Adresă *
+</label>
+
+<input
+id="adresa"
+type="text"
+required
+placeholder="Stradă, număr, bloc, apartament">
+
+
+<label for="codPostal">
+Cod poștal
+</label>
+
+<input
+id="codPostal"
+type="text"
+placeholder="Cod poștal">
+
+
+<label for="observatii">
+Observații
+</label>
+
+<textarea
+id="observatii"
+placeholder="Observații pentru comandă..."></textarea>
+
+</form>
+
+</div>
+
+
+<!-- =========================
+     LIVRARE
+========================= -->
+
+<div class="cutie">
+
+<h2>
+🚚 Livrare în România
+</h2>
+
+
+<label class="optiune">
+
+<input
+type="radio"
+name="livrareMetoda"
+value="Curier Sameday"
+checked>
+
+🚚 Curier Sameday – 25 Lei
+
+</label>
+
+
+<div class="nota-livrare">
+
+📦 Livrăm prin <strong>Sameday</strong>
+în toată România.
+
+<br><br>
+
+💰 Cost transport:
+<strong>25 Lei / comandă</strong>.
+
+<br><br>
+
+❗ Nu se efectuează predare personală.
+
+</div>
+
+</div>
+
+
+<!-- =========================
+     PLATA
+========================= -->
+
+<div class="cutie">
+
+<h2>
+💳 Modalitate de plată
+</h2>
+
+
+<label class="optiune">
+
+<input
+type="radio"
+name="plata"
+value="Ramburs"
+checked>
+
+💵 Ramburs la curier
+
+</label>
+
+
+<label class="optiune">
+
+<input
+type="radio"
+name="plata"
+value="Transfer bancar">
+
+🏦 Transfer bancar
+
+</label>
+
+</div>
+
+
+<!-- =========================
+     TRIMITERE
+========================= -->
+
+<div class="cutie">
+
+<button
+class="buton"
+onclick="trimiteComanda()">
+
+✅ TRIMITE COMANDA
+
+</button>
+
+
+<div
+id="mesaj"
+class="mesaj">
+
+<h2>
+🎉 Comanda a fost înregistrată!
+</h2>
+
+<p>
+Numărul comenzii:
+</p>
+
+<div
+id="numarComanda"
+class="numar">
+</div>
+
+<p>
+Îți mulțumim pentru comanda făcută
+la Shop Ruby&Sabi! ❤️
+</p>
+
+
+<a
+href="https://wa.me/40737305772"
+target="_blank"
+class="whatsapp">
+
+💬 Contact WhatsApp
+
+</a>
+
+<br>
+
+
+<a
+href="index.html"
+class="inapoi">
+
+🏠 Înapoi la magazin
+
+</a>
+
+</div>
+
+</div>
+
+</main>
+
+
+<script>
+
+
+/* =========================================
+   CITIM COȘUL
+========================================= */
+
+function citesteCos() {
+
+const date =
+localStorage.getItem(
+"cosRubySabi"
+);
+
+if (!date) {
+
+return [];
+
+}
+
+try {
+
+const cos =
+JSON.parse(date);
+
+if (Array.isArray(cos)) {
+
+return cos;
+
+}
+
+return [];
+
+}
+
+catch (eroare) {
+
+return [];
+
+}
+
+}
+
+
+let cos =
+citesteCos();
+
+
+/* =========================================
+   SUBTOTAL
+========================================= */
+
+function calculeazaSubtotal() {
+
+let subtotal = 0;
+
+
+cos.forEach(function(produs) {
+
+const pret =
+Number(produs.pret) || 0;
+
+const cantitate =
+Number(produs.cantitate) || 1;
+
+subtotal +=
+pret * cantitate;
+
+});
+
+
+return subtotal;
+
+}
+
+
+/* =========================================
+   TOTAL
+   SAMEDAY = 25 LEI
+========================================= */
+
+function calculeaza() {
+
+const subtotal =
+calculeazaSubtotal();
+
+
+const livrare =
+25;
+
+
+const total =
+subtotal + livrare;
+
+
+document.getElementById(
+"subtotal"
+).textContent =
+subtotal.toFixed(2) +
+" Lei";
+
+
+document.getElementById(
+"livrare"
+).textContent =
+"25.00 Lei";
+
+
+document.getElementById(
+"total"
+).textContent =
+total.toFixed(2) +
+" Lei";
+
+}
+
+
+/* =========================================
+   AFIȘARE PRODUSE
+========================================= */
+
+function afiseazaProdusele() {
+
+const zona =
+document.getElementById(
+"listaProduse"
+);
+
+
+if (cos.length === 0) {
+
+zona.innerHTML = `
+
+<div class="gol">
+
+<h3>
+🛒 Coșul este gol
+</h3>
+
+<p>
+Nu există produse pentru finalizare.
+</p>
+
+<a href="produse.html">
+🛍️ Înapoi la produse
+</a>
+
+</div>
+
+`;
+
+calculeaza();
+
+return;
+
+}
+
+
+let html = "";
+
+
+cos.forEach(function(produs) {
+
+const pret =
+Number(produs.pret) || 0;
+
+const cantitate =
+Number(produs.cantitate) || 1;
+
+const valoare =
+pret * cantitate;
+
+
+html += `
+
+<div class="produs">
+
+<div class="produs-nume">
+${produs.nume}
+</div>
+
+<div class="produs-cantitate">
+Cantitate: ${cantitate}
+</div>
+
+<div class="produs-pret">
+${valoare.toFixed(2)} Lei
+</div>
+
+</div>
+
+`;
+
+});
+
+
+zona.innerHTML =
+html;
+
+
+calculeaza();
+
+}
+
+
+/* =========================================
+   NUMĂR COMANDĂ
+========================================= */
+
+function genereazaNumarComanda() {
+
+return "RS-" +
+Date.now();
+
+}
+
+
+/* =========================================
+   TRIMITERE COMANDĂ
+========================================= */
+
+function trimiteComanda() {
+
+const formular =
+document.getElementById(
+"formular"
+);
+
+
+if (!formular.checkValidity()) {
+
+formular.reportValidity();
+
+return;
+
+}
+
+
+if (cos.length === 0) {
+
+alert(
+"Coșul este gol. Adaugă produse înainte de finalizarea comenzii."
+);
+
+return;
+
+}
+
+
+const nume =
+document.getElementById(
+"nume"
+).value.trim();
+
+
+const telefon =
+document.getElementById(
+"telefon"
+).value.trim();
+
+
+const email =
+document.getElementById(
+"email"
+).value.trim();
+
+
+const judet =
+document.getElementById(
+"judet"
+).value;
+
+
+const localitate =
+document.getElementById(
+"localitate"
+).value.trim();
+
+
+const adresa =
+document.getElementById(
+"adresa"
+).value.trim();
+
+
+const codPostal =
+document.getElementById(
+"codPostal"
+).value.trim();
+
+
+const observatii =
+document.getElementById(
+"observatii"
+).value.trim();
+
+
+const plata =
+document.querySelector(
+'input[name="plata"]:checked'
+);
+
+
+const metodaPlata =
+plata
+? plata.value
+: "Ramburs";
+
+
+const subtotal =
+calculeazaSubtotal();
+
+
+const livrare =
+25;
+
+
+const total =
+subtotal + livrare;
+
+
+const numarComanda =
+genereazaNumarComanda();
+
+
+/* =========================================
+   MESAJ WHATSAPP
+========================================= */
+
+let mesajWhatsApp =
+"🛍️ COMANDĂ NOUĂ - SHOP RUBY&SABI\n\n";
+
+
+mesajWhatsApp +=
+"📋 Comanda: " +
+numarComanda +
+"\n\n";
+
+
+mesajWhatsApp +=
+"👤 CLIENT\n" +
+"Nume: " +
+nume +
+"\n" +
+"Telefon: " +
+telefon +
+"\n" +
+"Email: " +
+email +
+"\n\n";
+
+
+mesajWhatsApp +=
+"📍 ADRESĂ LIVRARE\n" +
+"Județ: " +
+judet +
+"\n" +
+"Localitate: " +
+localitate +
+"\n" +
+"Adresă: " +
+adresa +
+"\n";
+
+
+if (codPostal) {
+
+mesajWhatsApp +=
+"Cod poștal: " +
+codPostal +
+"\n";
+
+}
+
+
+mesajWhatsApp +=
+"\n📦 PRODUSE\n";
+
+
+cos.forEach(function(produs) {
+
+const cantitate =
+Number(
+produs.cantitate
+) || 1;
+
+
+const pret =
+Number(
+produs.pret
+) || 0;
+
+
+const valoare =
+pret * cantitate;
+
+
+mesajWhatsApp +=
+"• " +
+produs.nume +
+" x" +
+cantitate +
+" = " +
+valoare.toFixed(2) +
+" Lei\n";
+
+});
+
+
+mesajWhatsApp +=
+"\n💰 SUBTOTAL: " +
+subtotal.toFixed(2) +
+" Lei\n";
+
+
+mesajWhatsApp +=
+"🚚 SAMEDAY: 25.00 Lei\n";
+
+
+mesajWhatsApp +=
+"💵 TOTAL: " +
+total.toFixed(2) +
+" Lei\n";
+
+
+mesajWhatsApp +=
+"💳 Plata: " +
+metodaPlata +
+"\n";
+
+
+if (observatii) {
+
+mesajWhatsApp +=
+"\n📝 Observații:\n" +
+observatii +
+"\n";
+
+}
+
+
+mesajWhatsApp +=
+"\nShop Ruby&Sabi ❤️";
+
+
+/* =========================================
+   SALVĂM COMANDA
+========================================= */
+
+const comanda = {
+
+numar:
+numarComanda,
+
+client: {
+
+nume:
+nume,
+
+telefon:
+telefon,
+
+email:
+email,
+
+judet:
+judet,
+
+localitate:
+localitate,
+
+adresa:
+adresa,
+
+codPostal:
+codPostal,
+
+observatii:
+observatii
+
+},
+
+produse:
+cos,
+
+livrare:
+livrare,
+
+subtotal:
+subtotal,
+
+total:
+total,
+
+plata:
+metodaPlata,
+
+data:
+new Date().toISOString()
+
+};
+
+
+localStorage.setItem(
+"ultimaComandaRubySabi",
+JSON.stringify(
+comanda
+)
+);
+
+
+/* =========================================
+   CONFIRMARE
+========================================= */
+
+document.getElementById(
+"numarComanda"
+).textContent =
+numarComanda;
+
+
+document.getElementById(
+"mesaj"
+).style.display =
+"block";
+
+
+document.getElementById(
+"mesaj"
+).scrollIntoView({
+behavior: "smooth"
+});
+
+
+/* =========================================
+   WHATSAPP
+========================================= */
+
+const url =
+"https://wa.me/40737305772?text=" +
+encodeURIComponent(
+mesajWhatsApp
+);
+
+
+setTimeout(function() {
+
+window.open(
+url,
+"_blank"
+);
+
+}, 500);
+
+}
+
+
+/* =========================================
+   PORNIRE PAGINĂ
+========================================= */
+
+window.addEventListener(
+"DOMContentLoaded",
+function() {
+
+afiseazaProdusele();
+
+}
+);
+
+</script>
+
+
+</body>
+
+</html>
