@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html lang="ro">
-
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -27,20 +25,33 @@ body {
 
 #login {
     min-height: 100vh;
+
     display: flex;
     justify-content: center;
     align-items: center;
+
     padding: 20px;
-    background: linear-gradient(135deg, #fff5f8, #ffe4ef);
+
+    background:
+        linear-gradient(
+            135deg,
+            #fff5f8,
+            #ffe4ef
+        );
 }
 
 .login-box {
     width: 100%;
     max-width: 420px;
+
     background: white;
+
     padding: 35px 25px;
+
     border-radius: 20px;
+
     box-shadow: 0 5px 25px #0002;
+
     text-align: center;
 }
 
@@ -55,22 +66,35 @@ body {
 
 .login-box input {
     width: 100%;
+
     padding: 14px;
+
     border: 1px solid #ddd;
+
     border-radius: 10px;
+
     font-size: 17px;
+
     margin: 15px 0;
 }
 
 .login-box button {
     width: 100%;
+
     border: none;
+
     border-radius: 30px;
+
     padding: 14px;
+
     background: #9b174c;
+
     color: white;
+
     font-size: 17px;
+
     font-weight: bold;
+
     cursor: pointer;
 }
 
@@ -80,11 +104,13 @@ body {
 
 .eroare {
     display: none;
+
     color: #c62828;
+
     font-weight: bold;
+
     margin-top: 15px;
 }
-
 
 /* =========================
    ADMIN
@@ -97,7 +123,9 @@ body {
 header {
     background: #9b174c;
     color: white;
+
     padding: 25px;
+
     text-align: center;
 }
 
@@ -107,22 +135,31 @@ header h1 {
 
 main {
     max-width: 1100px;
+
     margin: auto;
+
     padding: 25px 20px;
 }
 
 .butoane {
     display: flex;
+
     gap: 10px;
+
     flex-wrap: wrap;
+
     margin-bottom: 25px;
 }
 
 button {
     border: none;
+
     border-radius: 25px;
+
     padding: 12px 18px;
+
     cursor: pointer;
+
     font-weight: bold;
 }
 
@@ -143,109 +180,164 @@ button {
 
 .statistici {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(190px, 1fr)
+        );
+
     gap: 15px;
+
     margin-bottom: 30px;
 }
 
 .statistica {
     background: white;
+
     padding: 20px;
+
     border-radius: 15px;
+
     text-align: center;
+
     box-shadow: 0 3px 12px #0002;
 }
 
 .statistica h2 {
     color: #9b174c;
+
     margin: 0;
+
     font-size: 28px;
 }
 
 .comanda {
     background: white;
+
     padding: 25px;
+
     margin-bottom: 20px;
+
     border-radius: 18px;
+
     box-shadow: 0 3px 15px #0002;
 }
 
 .antet {
     display: flex;
+
     justify-content: space-between;
+
     gap: 15px;
+
     flex-wrap: wrap;
-    border-bottom: 1px solid #eee;
+
+    border-bottom:
+        1px solid #eee;
+
     padding-bottom: 15px;
 }
 
 .numar {
     color: #9b174c;
+
     font-size: 20px;
+
     font-weight: bold;
 }
 
 .client {
     background: #fff5f8;
+
     padding: 15px;
+
     border-radius: 12px;
+
     margin: 20px 0;
 }
 
 .client h3 {
     color: #9b174c;
+
     margin-top: 0;
 }
 
 .produs {
     display: flex;
+
     justify-content: space-between;
+
     gap: 15px;
+
     padding: 10px 0;
-    border-bottom: 1px solid #eee;
+
+    border-bottom:
+        1px solid #eee;
 }
 
 .rand {
     display: flex;
+
     justify-content: space-between;
+
     margin: 10px 0;
 }
 
 .total {
     display: flex;
+
     justify-content: space-between;
-    border-top: 2px solid #9b174c;
+
+    border-top:
+        2px solid #9b174c;
+
     padding-top: 15px;
+
     margin-top: 15px;
+
     color: #9b174c;
+
     font-size: 23px;
+
     font-weight: bold;
 }
 
 .status {
     margin-top: 20px;
+
     padding: 15px;
+
     background: #fff5f8;
+
     border-radius: 12px;
 }
 
 .status select {
     padding: 10px;
+
     margin-left: 10px;
+
     border-radius: 8px;
+
     border: 1px solid #ccc;
 }
 
 .sterge {
     margin-top: 15px;
+
     background: #ddd;
+
     color: #9b174c;
 }
 
 .gol {
     background: white;
+
     padding: 50px;
+
     border-radius: 18px;
+
     text-align: center;
 }
 
@@ -261,19 +353,18 @@ button {
 
     .status select {
         margin-left: 0;
+
         margin-top: 10px;
+
         width: 100%;
     }
 
 }
 
 </style>
-
 </head>
 
-
 <body>
-
 
 <!-- =========================
      LOGIN
@@ -292,7 +383,8 @@ button {
         </h2>
 
         <p>
-            Introdu parola pentru accesarea panoului de administrare.
+            Introdu parola pentru accesarea
+            panoului de administrare.
         </p>
 
         <input
@@ -302,16 +394,17 @@ button {
             autocomplete="current-password"
         >
 
-        <button onclick="verificaParola()">
+        <button
+            onclick="verificaParola()"
+        >
             🔓 Intră în Admin
         </button>
 
         <div
             id="eroare"
-            class="eroare">
-
+            class="eroare"
+        >
             ❌ Parolă incorectă.
-
         </div>
 
     </div>
@@ -340,33 +433,29 @@ button {
 
 <main>
 
-
 <div class="butoane">
 
     <button
         class="refresh"
-        id="refresh">
-
+        id="refresh"
+    >
         🔄 Reîmprospătează
-
     </button>
 
 
     <button
         class="gri"
-        id="stergeToate">
-
+        id="stergeToate"
+    >
         🗑️ Șterge toate
-
     </button>
 
 
     <button
         class="logout"
-        onclick="delogare()">
-
+        onclick="delogare()"
+    >
         🔒 Ieșire
-
     </button>
 
 </div>
@@ -430,7 +519,6 @@ button {
 
 <div id="listaComenzi"></div>
 
-
 </main>
 
 </div>
@@ -438,12 +526,12 @@ button {
 
 <script>
 
-
 /* =========================
    PAROLA ADMIN
 ========================= */
 
-const PAROLA_ADMIN = "Rubysabi2026";
+const PAROLA_ADMIN =
+    "Rubysabi2026";
 
 
 function verificaParola() {
@@ -460,7 +548,10 @@ function verificaParola() {
         );
 
 
-    if (parola === PAROLA_ADMIN) {
+    if (
+        parola ===
+        PAROLA_ADMIN
+    ) {
 
         sessionStorage.setItem(
             "adminRubySabi",
@@ -470,16 +561,17 @@ function verificaParola() {
 
         document.getElementById(
             "login"
-        ).style.display = "none";
+        ).style.display =
+            "none";
 
 
         document.getElementById(
             "admin"
-        ).style.display = "block";
+        ).style.display =
+            "block";
 
 
         afiseazaComenzi();
-
 
     } else {
 
@@ -491,13 +583,18 @@ function verificaParola() {
 }
 
 
+/* ENTER */
+
 document
     .getElementById("parola")
     .addEventListener(
         "keydown",
         function(event) {
 
-            if (event.key === "Enter") {
+            if (
+                event.key ===
+                "Enter"
+            ) {
 
                 verificaParola();
 
@@ -519,16 +616,21 @@ function verificaSesiunea() {
         );
 
 
-    if (autorizat === "autorizat") {
+    if (
+        autorizat ===
+        "autorizat"
+    ) {
 
         document.getElementById(
             "login"
-        ).style.display = "none";
+        ).style.display =
+            "none";
 
 
         document.getElementById(
             "admin"
-        ).style.display = "block";
+        ).style.display =
+            "block";
 
 
         afiseazaComenzi();
@@ -547,7 +649,6 @@ function delogare() {
     sessionStorage.removeItem(
         "adminRubySabi"
     );
-
 
     location.reload();
 
@@ -568,9 +669,7 @@ function citesteComenzi() {
             ) || "[]"
         );
 
-    }
-
-    catch (e) {
+    } catch (e) {
 
         return [];
 
@@ -583,7 +682,9 @@ function citesteComenzi() {
    SALVARE COMENZI
 ========================= */
 
-function salveazaComenzi(comenzi) {
+function salveazaComenzi(
+    comenzi
+) {
 
     localStorage.setItem(
         "comenziRubySabi",
@@ -610,7 +711,9 @@ function afiseazaComenzi() {
 
 
     let noi = 0;
+
     let livrate = 0;
+
     let vanzari = 0;
 
 
@@ -623,7 +726,8 @@ function afiseazaComenzi() {
 
 
             if (
-                status === "Nouă"
+                status ===
+                "Nouă"
             ) {
 
                 noi++;
@@ -632,7 +736,8 @@ function afiseazaComenzi() {
 
 
             if (
-                status === "Livrată"
+                status ===
+                "Livrată"
             ) {
 
                 livrate++;
@@ -675,7 +780,8 @@ function afiseazaComenzi() {
 
 
     if (
-        comenzi.length === 0
+        comenzi.length ===
+        0
     ) {
 
         lista.innerHTML = `
@@ -710,7 +816,6 @@ function afiseazaComenzi() {
                 comanda,
                 pozitieInLista
             ) {
-
 
                 const indexReal =
                     comenzi.length -
@@ -762,15 +867,19 @@ function afiseazaComenzi() {
 
                         produseHTML += `
 
-                            <div class="produs">
+                            <div
+                                class="produs"
+                            >
 
                                 <span>
 
                                     <strong>
+
                                         ${
                                             produs.nume ||
                                             "Produs"
                                         }
+
                                     </strong>
 
                                     <br>
@@ -784,8 +893,11 @@ function afiseazaComenzi() {
                                 <strong>
 
                                     ${
-                                        totalProdus.toFixed(2)
+                                        totalProdus.toFixed(
+                                            2
+                                        )
                                     }
+
                                     Lei
 
                                 </strong>
@@ -800,12 +912,17 @@ function afiseazaComenzi() {
 
                 html += `
 
-                    <div class="comanda">
+                    <div
+                        class="comanda"
+                    >
 
+                        <div
+                            class="antet"
+                        >
 
-                        <div class="antet">
-
-                            <div class="numar">
+                            <div
+                                class="numar"
+                            >
 
                                 ${
                                     comanda.numar ||
@@ -827,7 +944,9 @@ function afiseazaComenzi() {
                         </div>
 
 
-                        <div class="client">
+                        <div
+                            class="client"
+                        >
 
                             <h3>
                                 👤 Client
@@ -949,14 +1068,18 @@ function afiseazaComenzi() {
 
 
                         <h3>
+
                             🛍️ Produse comandate
+
                         </h3>
 
 
                         ${produseHTML}
 
 
-                        <div class="rand">
+                        <div
+                            class="rand"
+                        >
 
                             <span>
                                 Subtotal:
@@ -979,7 +1102,9 @@ function afiseazaComenzi() {
                         </div>
 
 
-                        <div class="rand">
+                        <div
+                            class="rand"
+                        >
 
                             <span>
                                 Livrare:
@@ -1002,7 +1127,9 @@ function afiseazaComenzi() {
                         </div>
 
 
-                        <div class="rand">
+                        <div
+                            class="rand"
+                        >
 
                             <span>
                                 Metoda livrare:
@@ -1020,7 +1147,9 @@ function afiseazaComenzi() {
                         </div>
 
 
-                        <div class="rand">
+                        <div
+                            class="rand"
+                        >
 
                             <span>
                                 Plata:
@@ -1039,7 +1168,9 @@ function afiseazaComenzi() {
                         </div>
 
 
-                        <div class="total">
+                        <div
+                            class="total"
+                        >
 
                             <span>
                                 TOTAL
@@ -1062,7 +1193,9 @@ function afiseazaComenzi() {
                         </div>
 
 
-                        <div class="status">
+                        <div
+                            class="status"
+                        >
 
                             <strong>
                                 Status comandă:
@@ -1075,78 +1208,77 @@ function afiseazaComenzi() {
                                         ${indexReal},
                                         this.value
                                     )
-                                ">
-
+                                "
+                            >
 
                                 <option
                                     value="Nouă"
+
                                     ${
                                         status ===
                                         "Nouă"
                                         ? "selected"
                                         : ""
-                                    }>
-
+                                    }
+                                >
                                     🆕 Nouă
-
                                 </option>
 
 
                                 <option
                                     value="Pregătită"
+
                                     ${
                                         status ===
                                         "Pregătită"
                                         ? "selected"
                                         : ""
-                                    }>
-
+                                    }
+                                >
                                     📦 Pregătită
-
                                 </option>
 
 
                                 <option
                                     value="Expediată"
+
                                     ${
                                         status ===
                                         "Expediată"
                                         ? "selected"
                                         : ""
-                                    }>
-
+                                    }
+                                >
                                     🚚 Expediată
-
                                 </option>
 
 
                                 <option
                                     value="Livrată"
+
                                     ${
                                         status ===
                                         "Livrată"
                                         ? "selected"
                                         : ""
-                                    }>
-
+                                    }
+                                >
                                     ✅ Livrată
-
                                 </option>
 
 
                                 <option
                                     value="Anulată"
+
                                     ${
                                         status ===
                                         "Anulată"
                                         ? "selected"
                                         : ""
-                                    }>
-
+                                    }
+                                >
                                     ❌ Anulată
-
                                 </option>
-
 
                             </select>
 
@@ -1155,11 +1287,13 @@ function afiseazaComenzi() {
 
                         <button
                             class="sterge"
+
                             onclick="
                                 stergeComanda(
                                     ${indexReal}
                                 )
-                            ">
+                            "
+                        >
 
                             🗑️ Șterge comanda
 
@@ -1256,7 +1390,7 @@ function stergeComanda(
 
 
 /* =========================
-   BUTON REFRESH
+   REFRESH
 ========================= */
 
 document
@@ -1280,7 +1414,6 @@ document
     .addEventListener(
         "click",
         function() {
-
 
             if (
                 !confirm(
@@ -1312,7 +1445,5 @@ verificaSesiunea();
 
 </script>
 
-
 </body>
-
 </html>
